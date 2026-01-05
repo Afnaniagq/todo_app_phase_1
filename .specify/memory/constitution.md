@@ -1,55 +1,74 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+<!-- SYNC IMPACT REPORT
+Version change: N/A → 1.0.0
+List of modified principles: N/A
+Added sections: All principles and sections based on user input
+Removed sections: Template placeholders
+Templates requiring updates: N/A
+Follow-up TODOs: None
+-->
+# Multi-Phase Evolution of an AI-Powered Todo System Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### Scalability
+Code must be written with the future transition from in-memory to SQLModel/Neon DB in mind. This ensures that as the system grows, it can seamlessly migrate from Phase I's in-memory storage to Phase II's persistent database solution without requiring significant architectural rework.
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+### Modular Design
+Strict separation of concerns (Business Logic vs. Interface) to ease the migration to FastAPI. This principle ensures that the core business logic remains decoupled from the user interface and API layers, allowing for easier transitions between different frameworks and technologies in each phase.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### AI-Native Workflow
+Optimization for Claude Code, Spec-Kit, and Agentic SDKs. The development process and codebase must be designed to work seamlessly with AI tools and agents, enabling efficient development, testing, and maintenance through automated and AI-assisted processes.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### Infrastructure as Code
+All deployment steps (Phase IV & V) must be reproducible via Helm/K8s manifests. This ensures that the infrastructure can be consistently deployed, managed, and scaled using automated tools, providing reliable and repeatable deployments across different environments.
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### Strict Type Hints
+Strict Python Type Hints (PEP 484) required for all phases. This ensures code quality, maintainability, and reduces runtime errors by catching type-related issues during development across all phases of the project.
 
-### [PRINCIPLE_6_NAME]
+## Technology Stack & Standards
 
+### Phase I (Current)
+Python (3.11+), In-memory storage (Lists/Dicts), Console-based UI. This phase focuses on establishing the core business logic for the Todo system without persistence, allowing for rapid prototyping and testing of the fundamental features.
 
-[PRINCIPLE__DESCRIPTION]
+### Phase II
+Next.js (Frontend), FastAPI (Backend), SQLModel (ORM), Neon DB (PostgreSQL). This phase introduces a web UI and persistent data storage, migrating from the in-memory solution to a full database-backed system.
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+### Phase III
+OpenAI ChatKit, Agents SDK, MCP (Model Context Protocol) for tool-calling. This phase adds AI-powered natural language processing capabilities, allowing users to interact with the Todo system using natural language commands.
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+### Phase IV
+Containerization (Docker), Local K8s (Minikube), Helm Charts. This phase focuses on containerizing the application and preparing it for deployment in Kubernetes environments.
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+### Phase V
+Event-driven architecture (Kafka), Dapr (Distributed Application Runtime), DigitalOcean DOKS. The final phase implements a fully distributed system with event-driven architecture and cloud-native deployment on DigitalOcean.
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+## Development Constraints
+
+### Testing Requirements
+Comprehensive unit testing for the Todo logic before moving to the next phase. Each phase must have complete test coverage for its core functionality before progression to ensure stability and reliability.
+
+### Documentation Standards
+Every Phase must include a README.md detailing setup and execution. Each phase of development must be properly documented to ensure that other developers can understand, set up, and run the system at any phase of development.
+
+### Tooling Requirements
+Use kubectl-ai and kagent for Phase IV/V automation guidance. The project must leverage AI-powered tools for Kubernetes operations in the later phases to maintain the AI-native workflow principle.
+
+## Success Criteria
+
+### Phase I Success
+Phase I must allow CRUD operations in the console without persistence. The basic create, read, update, and delete functionality must be fully operational in the console interface.
+
+### Phase II Success
+Phase II must achieve full data persistence on Neon DB with a web UI. The system must successfully store and retrieve todos from the database while providing a user-friendly web interface.
+
+### Phase III Success
+Phase III must allow adding/searching todos via natural language. Users must be able to interact with the system using natural language commands to create and find their todos.
+
+### Phase IV/V Success
+Phase IV/V must achieve a "Green" status on a Minikube/DOKS cluster with automated scaling. The system must be successfully deployed to Kubernetes with proper monitoring and auto-scaling capabilities.
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+All development must adhere to the defined phases and principles. Changes to the core architecture or technology stack must be documented and justified according to the project's multi-phase evolution plan. Code reviews must verify compliance with type hints, testing requirements, and documentation standards. Each phase must be completed successfully before progression to the next phase.
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+**Version**: 1.0.0 | **Ratified**: 2026-01-04 | **Last Amended**: 2026-01-04

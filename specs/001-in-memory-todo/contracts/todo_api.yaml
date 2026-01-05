@@ -1,0 +1,179 @@
+# Todo API Contract - Internal Service Contract
+
+# This contract defines the interface between the CLI layer and the business logic layer
+# for the Console-Based Todo List Management System
+
+openapi: 3.0.0
+info:
+  title: Todo Management API
+  version: 1.0.0
+  description: Internal API contract for todo management operations
+
+paths:
+  /todos:
+    get:
+      summary: Retrieve all todos
+      description: Returns a list of all todos in the system
+      responses:
+        '200':
+          description: A list of todos
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Todo'
+    post:
+      summary: Create a new todo
+      description: Creates a new todo with the provided description
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                description:
+                  type: string
+                  example: "Buy groceries"
+      responses:
+        '201':
+          description: Todo created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Todo'
+        '400':
+          description: Invalid input (empty description)
+
+  /todos/{id}:
+    get:
+      summary: Retrieve a specific todo
+      description: Returns a specific todo by its ID
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Todo found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Todo'
+        '404':
+          description: Todo not found
+    put:
+      summary: Update a specific todo
+      description: Updates the description of a specific todo
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                description:
+                  type: string
+                  example: "Updated task description"
+      responses:
+        '200':
+          description: Todo updated successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Todo'
+        '400':
+          description: Invalid input (empty description)
+        '404':
+          description: Todo not found
+    delete:
+      summary: Delete a specific todo
+      description: Deletes a specific todo by its ID
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '204':
+          description: Todo deleted successfully
+        '404':
+          description: Todo not found
+
+  /todos/{id}/complete:
+    put:
+      summary: Mark a todo as complete
+      description: Updates the completion status of a specific todo to complete
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Todo marked as complete
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Todo'
+        '404':
+          description: Todo not found
+
+  /todos/{id}/incomplete:
+    put:
+      summary: Mark a todo as incomplete
+      description: Updates the completion status of a specific todo to incomplete
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Todo marked as incomplete
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Todo'
+        '404':
+          description: Todo not found
+
+components:
+  schemas:
+    Todo:
+      type: object
+      required:
+        - id
+        - description
+        - completed
+        - created_at
+      properties:
+        id:
+          type: integer
+          description: Unique identifier for the todo
+          example: 1
+        description:
+          type: string
+          description: Description of the todo
+          example: "Buy groceries"
+        completed:
+          type: boolean
+          description: Completion status of the todo
+          example: false
+        created_at:
+          type: string
+          format: date-time
+          description: Timestamp when the todo was created
+          example: "2026-01-04T10:00:00Z"
